@@ -1,0 +1,9 @@
+#!/bin/bash
+
+# Gits automated DCS
+
+git status
+git add *
+git commit -a -m "Commit by script"
+git push
+git status
