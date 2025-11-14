@@ -67,11 +67,18 @@ struct MainView: View {
         for key in contentObjects.keys.sorted() {
             let contentObject = contentObjects[key]!
             response.append("\n\n")
-            response.append("Title: \(contentObject.title)")
+            response.append("Title (\(key)): \(contentObject.title)")
             response.append("\n")
             response.append("Author: \(contentObject.author)")
             response.append("\n")
             response.append("Published: \(contentObject.creationDate)")
+            response.append("\n")
+            response.append("Ingress: \(contentObject.intro)\n")
+            if key == 85 {
+                print("\n\(contentObject.body)\n")
+            }
+            response.append("\n")
+            response.append("Body: \(contentObject.body)\n")
             response.append("\n")
         }
     }
@@ -278,6 +285,50 @@ struct MainView: View {
             self.id = id
             self.title = title
             self.creationDate = creationDate
+        }
+        
+        func setIntro(intro: String) {
+            self.intro = intro
+        }
+        
+        func setBody(body: String) {
+            self.body = body
+        }
+        
+        func setAuthor(author: String) {
+            self.author = author
+        }
+        
+        func setTextIdentifier(textIdentifier: String) {
+            self.textIdentifier = textIdentifier
+        }
+        
+        func getBody() -> String {
+            return self.body
+        }
+        
+        func getIntro() -> String {
+            return self.intro
+        }
+        
+        func getAuthor() -> String {
+            return self.author
+        }
+        
+        func getTextIdentifier() -> String {
+            return self.textIdentifier
+        }
+        
+        func getPrintableDate() -> String {
+            return self.printableDate
+        }
+        
+        func getCreationDate() -> Int {
+            return self.creationDate
+        }
+        
+        func getTitle() -> String {
+            return self.title
         }
     }
 }
